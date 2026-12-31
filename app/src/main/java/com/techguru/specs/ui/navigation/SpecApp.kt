@@ -29,6 +29,7 @@ import com.techguru.specs.data.DeviceInfoRepository
 import com.techguru.specs.data.SpecCategory
 import com.techguru.specs.ui.components.SpecList
 import com.techguru.specs.ui.screens.LiveScreen
+import com.techguru.specs.ui.screens.RootScreen
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -39,9 +40,7 @@ fun SpecApp() {
 
     NavHost(navController = navController, startDestination = "home") {
         composable("home") {
-            Scaffold(
-                topBar = { TopAppBar(title = { Text("SpecGuru") }) },
-            ) { padding ->
+            Scaffold(topBar = { TopAppBar(title = { Text("SpecGuru") }) }) { padding ->
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
@@ -68,12 +67,10 @@ fun SpecApp() {
 
         SpecCategory.entries.forEach { category ->
             composable(category.route) {
-                val title = if (category == SpecCategory.LIVE) category.title
-                else remember(category) { repo.section(category).title }
                 Scaffold(
                     topBar = {
                         TopAppBar(
-                            title = { Text(title) },
+                            title = { Text(category.title) },
                             navigationIcon = {
                                 IconButton(onClick = { navController.popBackStack() }) {
                                     Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Geri")
@@ -82,11 +79,14 @@ fun SpecApp() {
                         )
                     },
                 ) { padding ->
-                    if (category == SpecCategory.LIVE) {
-                        LiveScreen(modifier = Modifier.padding(padding))
-                    } else {
-                        val section = remember(category) { repo.section(category) }
-                        SpecList(items = section.items, modifier = Modifier.padding(padding))
+                    val m = Modifier.padding(padding)
+                    when (category) {
+                        SpecCategory.LIVE -> LiveScreen(modifier = m)
+                        SpecCategory.ROOT -> RootScreen(modifier = m)
+                        else -> {
+                            val section = remember(category) { repo.section(category) }
+                            SpecList(items = section.items, modifier = m)
+                        }
                     }
                 }
             }

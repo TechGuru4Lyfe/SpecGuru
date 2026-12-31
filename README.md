@@ -1,8 +1,19 @@
 # SpecGuru
 
-Kendi markanla bir cihaz spec görüntüleyici (Inware tarzı). Kotlin + Jetpack
-Compose + Material 3. Salt-okunur, özel izin gerektirmez; Google taklidi veya
-root bileşeni içermez.
+Kendi markanla, dolu bir cihaz spec görüntüleyici (Inware tarzı) + bir root
+yönetici sekmesi. Kotlin + Jetpack Compose + Material 3.
+
+## Sekmeler
+Cihaz, Sistem, SoC, GPU, Bellek, Ekran, Batarya, Kamera, Sensörler, Özellikler,
+Canlı (anlık RAM/CPU/batarya), Root.
+
+## Root sekmesi hakkında
+Root'u YÖNETİR, kendiliğinden VERMEZ ve içinde exploit/bootloader atlatma
+yoktur. Cihazın zaten root'lu olması gerekir (bootloader açık + Magisk/KernelSU).
+Sekme; root durumunu algılar, `su` ile izin ister, çözümü (Magisk/KernelSU/
+APatch) ve modülleri listeler, root'lu araçlar sunar (reboot/recovery/
+bootloader, getprop, mount, SELinux). Magisk uygulamasının "yönetici" tarafına
+denk gelir. Spec sekmeleri root gerektirmez ve izin istemez.
 
 ## Açmak için
 Android Studio (Ladybug veya üstü) ile `SpecGuru/` klasörünü aç → Gradle sync

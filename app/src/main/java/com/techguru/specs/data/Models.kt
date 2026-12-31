@@ -12,14 +12,24 @@ data class SpecSection(
     val items: List<SpecItem>,
 )
 
-/** Top-level spec categories, used for navigation. */
+/**
+ * Top-level categories used for navigation. LIVE and ROOT have their own
+ * screens; the rest render as static spec lists from DeviceInfoRepository.
+ */
 enum class SpecCategory(val route: String, val title: String) {
-    OVERVIEW("overview", "Genel Bakış"),
-    LIVE("live", "Canlı"),
+    DEVICE("device", "Cihaz"),
+    SYSTEM("system", "Sistem"),
     SOC("soc", "İşlemci (SoC)"),
+    GPU("gpu", "GPU"),
     MEMORY("memory", "Bellek"),
     DISPLAY("display", "Ekran"),
-    SENSORS("sensors", "Sensörler"),
+    BATTERY("battery", "Batarya"),
     CAMERA("camera", "Kamera"),
-    SYSTEM("system", "Sistem"),
+    SENSORS("sensors", "Sensörler"),
+    FEATURES("features", "Özellikler"),
+    LIVE("live", "Canlı"),
+    ROOT("root", "Root");
+
+    /** True when this category has a dedicated screen rather than a spec list. */
+    val isCustomScreen: Boolean get() = this == LIVE || this == ROOT
 }
