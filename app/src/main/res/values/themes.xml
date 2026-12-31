@@ -1,0 +1,4 @@
+<resources>
+    <!-- Base theme; Compose drives the real colors. Keeps splash/system bars sane. -->
+    <style name="Theme.SpecGuru" parent="android:Theme.Material.NoActionBar" />
+</resources>
